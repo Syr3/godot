@@ -23,6 +23,13 @@ For a minor version jump (e.g. 4.8), create `game-4.8` from `4.8-stable` and reb
 
 SCons is installed for the user at `%APPDATA%\Python\Python315\Scripts\scons.exe` (not on PATH).
 
+One-time dependency setup (already done on this machine; installs into the gitignored `bin\build_deps`). Re-run it after upstream bumps the dependency versions:
+
+```powershell
+python misc\scripts\install_accesskit.py
+python misc\scripts\install_d3d12_sdk_windows.py
+```
+
 ```powershell
 # Editor build (debug-enabled editor, used for day-to-day dev)
 & "$env:APPDATA\Python\Python315\Scripts\scons.exe" platform=windows target=editor -j22
